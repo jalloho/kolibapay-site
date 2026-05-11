@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="meta-desc" content="KolibaPay - Solutions de paiement simples pour marchands en Afrique et travailleurs autonomes au Canada.">
+    <title id="site-title">KolibaPay | Paiements simples. Partout.</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph (aperçu WhatsApp, LinkedIn, Twitter) -->
+    <meta property="og:title" id="og-title" content="KolibaPay | Paiements simples. Partout.">
+    <meta property="og:description" id="og-desc" content="Solutions de paiement pour marchands en Afrique et travailleurs autonomes au Canada.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kolibapay.com">
+    <meta property="og:image" content="https://kolibapay.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="tw-title" content="KolibaPay | Paiements simples. Partout.">
+    <meta name="twitter:description" id="tw-desc" content="Solutions de paiement pour marchands en Afrique et travailleurs autonomes au Canada.">
+
+    <script>
+        // Anti-FOUC : appliquer le thème avant le rendu
+        (function() {
+            const t = localStorage.getItem('koliba_theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        koliba: { orange: '#f6ad55', dark: '#1a202c' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        .gradient-brand { background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%); }
+        .dark .gradient-brand { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .lang-active { background-color: #f6ad55; color: #1a202c; }
+        #mobile-overlay { transition: opacity 0.25s ease; }
+        #mobile-drawer { transition: transform 0.3s ease; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .dark .card-hover:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300">
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2">
+                <div class="w-9 h-9 bg-slate-900 dark:bg-koliba-orange rounded-lg flex items-center justify-center text-white dark:text-slate-900 font-black text-lg">K</div>
+                <span class="text-xl font-black tracking-tight">KolibaPay</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 font-semibold text-sm">
+                <a href="#fonctionnement" data-i18n="nav-how" class="hover:text-orange-500 transition-colors">Fonctionnement</a>
+                <a href="#afrique" data-i18n="nav-africa" class="hover:text-orange-500 transition-colors">Afrique</a>
+                <a href="#canada" data-i18n="nav-canada" class="hover:text-orange-500 transition-colors">Canada</a>
+                <a href="#apropos" data-i18n="nav-about" class="hover:text-orange-500 transition-colors">À propos</a>
+            </div>
+
+            <!-- Desktop Controls -->
+            <div class="hidden md:flex items-center gap-3">
+                <!-- Language switcher -->
+                <div class="flex bg-slate-100 dark:bg-slate-800 rounded-full p-1">
+                    <button onclick="updateLanguage('fr')" id="lang-fr" class="px-3 py-1 rounded-full text-xs font-bold transition-all">FR</button>
+                    <button onclick="updateLanguage('en')" id="lang-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+                </div>
+                <!-- Dark mode -->
+                <button id="dark-toggle" aria-label="Basculer le thème"
+                    class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 hover:scale-110 transition">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <!-- CTA -->
+                <a href="#contact" data-i18n="nav-contact"
+                    class="bg-slate-900 dark:bg-koliba-orange dark:text-slate-900 text-white px-5 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition">
+                    Contact
+                </a>
+            </div>
+
+            <!-- Mobile hamburger -->
+            <button id="menu-open" aria-label="Ouvrir le menu" class="md:hidden text-xl p-2">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===================== MENU MOBILE ===================== -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/50 z-[100] hidden opacity-0" aria-hidden="true">
+        <div id="mobile-drawer" class="absolute right-0 top-0 h-full w-72 bg-white dark:bg-slate-900 shadow-2xl translate-x-full flex flex-col p-8">
+            <button id="menu-close" aria-label="Fermer" class="self-end text-2xl mb-8 hover:text-orange-500 transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <nav class="flex flex-col gap-5 text-lg font-bold">
+                <a href="#fonctionnement" data-i18n="nav-how" class="mobile-link hover:text-orange-500 transition-colors">Fonctionnement</a>
+                <a href="#afrique" data-i18n="nav-africa" class="mobile-link hover:text-orange-500 transition-colors">Afrique</a>
+                <a href="#canada" data-i18n="nav-canada" class="mobile-link hover:text-orange-500 transition-colors">Canada</a>
+            </nav>
+            <hr class="my-6 border-slate-200 dark:border-slate-700">
+            <!-- Language + theme in mobile -->
+            <div class="flex items-center justify-between">
+                <div class="flex bg-slate-100 dark:bg-slate-800 rounded-full p-1">
+                    <button onclick="updateLanguage('fr')" id="lang-fr-m" class="px-4 py-1.5 rounded-full text-sm font-bold transition-all">FR</button>
+                    <button onclick="updateLanguage('en')" id="lang-en-m" class="px-4 py-1.5 rounded-full text-sm font-bold transition-all">EN</button>
+                </div>
+                <button id="dark-toggle-m" aria-label="Thème"
+                    class="w-10 h-10 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+            </div>
+            <div class="mt-auto">
+                <a href="mailto:oumar@kolibapay.com" data-i18n="nav-contact"
+                    class="block text-center bg-slate-900 dark:bg-koliba-orange dark:text-slate-900 text-white px-5 py-3 rounded-xl font-bold hover:opacity-90 transition">
+                    Contact
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== HERO ===================== -->
+    <header class="gradient-brand text-white">
+        <div class="max-w-5xl mx-auto px-6 py-28 text-center">
+            <span class="inline-block px-4 py-1 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-semibold uppercase tracking-wider mb-6"
+                data-i18n="badge-pilot">Phase pilote — Guinée & Canada</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-[1.12]">
+                <span data-i18n="hero-h1">Infrastructure de paiement moderne.</span><br>
+                <span class="text-koliba-orange" data-i18n="hero-h2">Adaptée aux réalités locales.</span><br>
+                <span class="text-slate-300 text-3xl md:text-4xl" data-i18n="hero-h3">Pensée pour évoluer globalement.</span>
+            </h1>
+            <p class="text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed" data-i18n="hero-desc">
+                KolibaPay développe des solutions de paiement et SoftPOS conçues pour les commerçants, travailleurs autonomes et écosystèmes numériques modernes, avec une approche adaptée aussi bien aux marchés émergents qu'aux économies numériques avancées.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#fonctionnement" data-i18n="hero-btn-ca"
+                    class="bg-white text-slate-900 px-8 py-3.5 rounded-full font-bold hover:bg-orange-50 transition shadow-lg text-sm">
+                    Découvrir les solutions
+                </a>
+                <a href="#afrique" data-i18n="hero-btn-af"
+                    class="border border-white/30 px-8 py-3.5 rounded-full font-bold hover:bg-white/10 transition text-sm">
+                    Rejoindre le pilote Guinée
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== POURQUOI KOLIBAPAY ===================== -->
+    <section id="fonctionnement" class="py-24 px-6 bg-white dark:bg-slate-900">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black mb-4" data-i18n="how-title">Pourquoi KolibaPay ?</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm max-w-2xl mx-auto" data-i18n="how-desc">
+                    KolibaPay combine infrastructure de paiement, approche SoftPOS et technologies adaptées aux réalités terrain afin de faciliter l'adoption des paiements digitaux dans différents marchés.
+                </p>
+                <div class="h-1 w-16 bg-orange-400 mx-auto rounded-full mt-6"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800">
+                    <div class="w-14 h-14 bg-orange-100 dark:bg-orange-900/30 text-orange-500 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="font-bold mb-2" data-i18n="feat-1-title">Interopérabilité</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat-1-desc">
+                        Conçu pour connecter différents modes de paiement et simplifier les transactions du quotidien.
+                    </p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800">
+                    <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fas fa-sliders-h"></i>
+                    </div>
+                    <h3 class="font-bold mb-2" data-i18n="feat-2-title">Adaptabilité</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat-2-desc">
+                        Une infrastructure capable d'évoluer entre marchés émergents et environnements numériques globaux.
+                    </p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800">
+                    <div class="w-14 h-14 bg-green-100 dark:bg-green-900/30 text-green-500 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3 class="font-bold mb-2" data-i18n="feat-3-title">Résilience</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat-3-desc">
+                        Pensé pour fonctionner dans des contextes de connectivité variable.
+                    </p>
+                </div>
+                <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-6 text-center border border-slate-100 dark:border-slate-800">
+                    <div class="w-14 h-14 bg-purple-100 dark:bg-purple-900/30 text-purple-500 rounded-2xl flex items-center justify-center text-xl mx-auto mb-4">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3 class="font-bold mb-2" data-i18n="feat-4-title">Simplicité</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed" data-i18n="feat-4-desc">
+                        Une expérience utilisateur optimisée pour les commerçants, travailleurs autonomes et PME.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== SECTIONS GÉOGRAPHIQUES ===================== -->
+    <section class="py-20 px-6 bg-slate-100 dark:bg-slate-950">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
+
+            <!-- Afrique -->
+            <article id="afrique" class="bg-white dark:bg-slate-900 p-10 rounded-3xl border border-slate-200 dark:border-slate-800 card-hover">
+                <div class="w-14 h-14 bg-orange-100 dark:bg-orange-900/30 text-orange-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fas fa-globe-africa"></i>
+                </div>
+                <h2 class="text-2xl font-black mb-3" data-i18n="af-title">Inclusion numérique en Afrique</h2>
+                <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm leading-relaxed" data-i18n="af-desc">
+                    Une infrastructure de paiement pensée pour les commerçants africains opérant dans des environnements où la connectivité, l'interopérabilité et la simplicité d'usage sont essentielles.
+                </p>
+                <ul class="space-y-3 text-sm mb-8">
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i><span data-i18n="af-li-1">Mobile Money, NFC & paiements digitaux</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i><span data-i18n="af-li-2">Mode résilient hors connexion</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i><span data-i18n="af-li-3">Interface Android optimisée terrain</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i><span data-i18n="af-li-4">Infrastructure pensée pour l'adoption marchande</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-green-500"></i><span data-i18n="af-li-5">Expérience simplifiée pour commerçants et clients</span></li>
+                </ul>
+                <a href="#contact" data-i18n="af-cta"
+                    class="inline-flex items-center gap-2 text-orange-500 font-bold text-sm hover:gap-3 transition-all">
+                    Participer au pilote <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </article>
+
+            <!-- Canada -->
+            <article id="canada" class="bg-white dark:bg-slate-900 p-10 rounded-3xl border border-slate-200 dark:border-slate-800 card-hover">
+                <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/30 text-blue-500 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h2 class="text-2xl font-black mb-3" data-i18n="ca-title">SoftPOS léger pour indépendants & PME</h2>
+                <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm leading-relaxed" data-i18n="ca-desc">
+                    Une solution de paiement flexible conçue pour les consultants, travailleurs autonomes et petites entreprises souhaitant accepter des paiements sans la complexité des terminaux traditionnels.
+                </p>
+                <ul class="space-y-3 text-sm mb-8">
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-500"></i><span data-i18n="ca-li-1">Paiement rapide et simplifié</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-500"></i><span data-i18n="ca-li-2">Suivi centralisé des transactions</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-500"></i><span data-i18n="ca-li-3">Solution légère et adaptable</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-500"></i><span data-i18n="ca-li-4">Expérience mobile-first</span></li>
+                    <li class="flex items-center gap-3"><i class="fas fa-check-circle text-blue-500"></i><span data-i18n="ca-li-5">Infrastructure moderne et évolutive</span></li>
+                </ul>
+                <a href="#contact" data-i18n="ca-cta"
+                    class="inline-flex items-center gap-2 text-blue-500 font-bold text-sm hover:gap-3 transition-all">
+                    Découvrir la solution Canada <i class="fas fa-arrow-right text-xs"></i>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== À PROPOS ===================== -->
+    <section id="apropos" class="py-20 px-6 bg-white dark:bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-black mb-4" data-i18n="about-title">Construire une infrastructure utile</h2>
+                <div class="h-1 w-16 bg-orange-400 mx-auto rounded-full"></div>
+            </div>
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-3xl p-10 border border-slate-100 dark:border-slate-800">
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="about-p1">
+                    KolibaPay Inc. est une entreprise fintech canadienne incorporée au fédéral et enregistrée en Ontario et au Québec.
+                </p>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="about-p2">
+                    Notre mission est de développer des solutions de paiement accessibles, modernes et adaptées aux réalités locales afin de contribuer à l'évolution des écosystèmes numériques et commerciaux.
+                </p>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="about-p3">
+                    Basée entre le Canada et l'Afrique de l'Ouest, KolibaPay développe une approche centrée sur la simplicité, l'adoption terrain et l'adaptabilité des infrastructures de paiement.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="py-20 px-6 bg-white dark:bg-slate-900">
+        <div class="max-w-3xl mx-auto bg-slate-900 dark:bg-slate-800 rounded-[2.5rem] p-12 text-white text-center shadow-2xl">
+            <h2 class="text-3xl md:text-4xl font-black mb-4" data-i18n="cta-title">Prêt à moderniser vos paiements ?</h2>
+            <p class="text-slate-400 mb-8 text-sm leading-relaxed" data-i18n="cta-desc">
+                Rejoignez les marchands qui font déjà confiance à KolibaPay pour leur croissance.
+            </p>
+            <a href="mailto:oumar@kolibapay.com" data-i18n="cta-btn"
+                class="inline-block bg-koliba-orange text-slate-900 px-10 py-4 rounded-full font-bold hover:scale-105 transition shadow-lg">
+                Démarrer maintenant
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== FORMULAIRE DE CONTACT ===================== -->
+    <section id="contact" class="py-20 px-6 bg-slate-100 dark:bg-slate-950">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-black mb-4" data-i18n="form-title">Nous contacter</h2>
+                <p class="text-slate-500 dark:text-slate-400 text-sm" data-i18n="form-subtitle">
+                    Une question ? Écrivez-nous, nous répondons sous 24h.
+                </p>
+                <div class="h-1 w-16 bg-orange-400 mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <!-- Alerte succès -->
+            <div id="form-success" class="hidden mb-6 p-4 bg-green-100 dark:bg-green-900/30 border border-green-300 dark:border-green-700 text-green-800 dark:text-green-300 rounded-xl text-sm text-center font-semibold" data-i18n="form-success">
+                Message envoyé avec succès ! Nous vous répondrons sous 24h.
+            </div>
+            <!-- Alerte erreur -->
+            <div id="form-error" class="hidden mb-6 p-4 bg-red-100 dark:bg-red-900/30 border border-red-300 dark:border-red-700 text-red-800 dark:text-red-300 rounded-xl text-sm text-center font-semibold" data-i18n="form-error">
+                Une erreur s'est produite. Veuillez réessayer ou écrire à oumar@kolibapay.com
+            </div>
+
+            <form id="contact-form" class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 md:p-10 space-y-6">
+                <input type="checkbox" name="botcheck" class="hidden" aria-hidden="true">
+
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form-label-name">Nom complet</label>
+                        <input type="text" name="name" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+                            data-i18n-placeholder="form-ph-name" placeholder="Votre nom">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form-label-email">Adresse email</label>
+                        <input type="email" name="email" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 transition"
+                            data-i18n-placeholder="form-ph-email" placeholder="vous@exemple.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form-label-subject">Sujet</label>
+                    <select name="subject_choice"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 transition">
+                        <option data-i18n="form-opt-general" value="Question générale">Question générale</option>
+                        <option data-i18n="form-opt-africa" value="Phase pilote Guinée">Phase pilote Guinée</option>
+                        <option data-i18n="form-opt-canada" value="Solution Canada">Solution Canada</option>
+                        <option data-i18n="form-opt-partner" value="Partenariat">Partenariat</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2" data-i18n="form-label-msg">Message</label>
+                    <textarea name="message" rows="5" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 transition resize-none"
+                        data-i18n-placeholder="form-ph-msg" placeholder="Votre message..."></textarea>
+                </div>
+
+                <button type="submit" id="form-btn"
+                    class="w-full bg-slate-900 dark:bg-koliba-orange dark:text-slate-900 text-white py-4 rounded-xl font-bold text-sm hover:opacity-90 hover:scale-[1.01] transition flex items-center justify-center gap-2">
+                    <span data-i18n="form-btn-send">Envoyer le message</span>
+                    <i class="fas fa-paper-plane text-xs"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-slate-950 text-slate-500 py-16 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-12 mb-12">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-2 mb-4 text-white">
+                    <div class="w-8 h-8 bg-koliba-orange text-slate-900 rounded-lg flex items-center justify-center font-black">K</div>
+                    <span class="text-lg font-black">KolibaPay</span>
+                </div>
+                <p class="text-sm leading-relaxed" data-i18n="footer-tagline">
+                    Bâtir une infrastructure simple, fiable et adaptée aux réalités locales.
+                </p>
+            </div>
+            <!-- Navigation -->
+            <div>
+                <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest" data-i18n="footer-nav-title">Navigation</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="#fonctionnement" data-i18n="nav-how" class="hover:text-orange-400 transition-colors">Fonctionnement</a></li>
+                    <li><a href="#afrique" data-i18n="nav-africa" class="hover:text-orange-400 transition-colors">Afrique</a></li>
+                    <li><a href="#canada" data-i18n="nav-canada" class="hover:text-orange-400 transition-colors">Canada</a></li>
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest" data-i18n="footer-contact-title">Contact</h4>
+                <a href="mailto:oumar@kolibapay.com" class="text-sm hover:text-orange-400 transition-colors block mb-4">
+                    oumar@kolibapay.com
+                </a>
+                <div class="flex gap-4">
+                    <a href="#" aria-label="LinkedIn" class="hover:text-orange-400 transition-colors text-lg"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" aria-label="Twitter" class="hover:text-orange-400 transition-colors text-lg"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 text-center text-xs space-y-2">
+            <p>
+                &copy; 2026 KolibaPay Inc. &nbsp;·&nbsp;
+                <span data-i18n="footer-rights">Tous droits réservés.</span>
+                &nbsp;·&nbsp;
+                <a href="privacy.html" data-i18n="footer-privacy" class="hover:text-orange-400 transition-colors">Politique de confidentialité</a>
+            </p>
+            <p class="text-slate-500 leading-relaxed" data-i18n="footer-tagline2">
+                Infrastructure de paiement & solutions SoftPOS adaptées aux marchés modernes.
+            </p>
+            <p class="text-slate-600 leading-relaxed">
+                <span data-i18n="footer-legal-fed">Entreprise canadienne incorporée au fédéral</span>
+                &nbsp;·&nbsp;
+                <span data-i18n="footer-legal-on">Ontario Business Number : 1001582002</span>
+                &nbsp;·&nbsp;
+                <span data-i18n="footer-legal-qc">Québec — Solutions Boréales · N.E.Q. : 1182124785</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPT ===================== -->
+    <script>
+        // ---- Dictionnaire bilingue ----
+        const i18n = {
+            fr: {
+                "site-title": "KolibaPay | Paiements simples. Partout.",
+                "meta-desc": "KolibaPay - Solutions de paiement simples pour marchands en Afrique et travailleurs autonomes au Canada.",
+                "nav-how": "Fonctionnement",
+                "nav-africa": "Afrique",
+                "nav-canada": "Canada",
+                "nav-about": "À propos",
+                "nav-contact": "Contact",
+                "badge-pilot": "Phase pilote — Guinée & Canada",
+                "hero-h1": "Infrastructure de paiement moderne.",
+                "hero-h2": "Adaptée aux réalités locales.",
+                "hero-h3": "Pensée pour évoluer globalement.",
+                "hero-desc": "KolibaPay développe des solutions de paiement et SoftPOS conçues pour les commerçants, travailleurs autonomes et écosystèmes numériques modernes, avec une approche adaptée aussi bien aux marchés émergents qu'aux économies numériques avancées.",
+                "hero-btn-ca": "Découvrir les solutions",
+                "hero-btn-af": "Rejoindre le pilote Guinée",
+                "how-title": "Pourquoi KolibaPay ?",
+                "how-desc": "KolibaPay combine infrastructure de paiement, approche SoftPOS et technologies adaptées aux réalités terrain afin de faciliter l'adoption des paiements digitaux dans différents marchés.",
+                "feat-1-title": "Interopérabilité",
+                "feat-1-desc": "Conçu pour connecter différents modes de paiement et simplifier les transactions du quotidien.",
+                "feat-2-title": "Adaptabilité",
+                "feat-2-desc": "Une infrastructure capable d'évoluer entre marchés émergents et environnements numériques globaux.",
+                "feat-3-title": "Résilience",
+                "feat-3-desc": "Pensé pour fonctionner dans des contextes de connectivité variable.",
+                "feat-4-title": "Simplicité",
+                "feat-4-desc": "Une expérience utilisateur optimisée pour les commerçants, travailleurs autonomes et PME.",
+                "af-title": "Inclusion numérique en Afrique",
+                "af-desc": "Une infrastructure de paiement pensée pour les commerçants africains opérant dans des environnements où la connectivité, l'interopérabilité et la simplicité d'usage sont essentielles.",
+                "af-li-1": "Mobile Money, NFC & paiements digitaux",
+                "af-li-2": "Mode résilient hors connexion",
+                "af-li-3": "Interface Android optimisée terrain",
+                "af-li-4": "Infrastructure pensée pour l'adoption marchande",
+                "af-li-5": "Expérience simplifiée pour commerçants et clients",
+                "af-cta": "Participer au pilote",
+                "ca-title": "SoftPOS léger pour indépendants & PME",
+                "ca-desc": "Une solution de paiement flexible conçue pour les consultants, travailleurs autonomes et petites entreprises souhaitant accepter des paiements sans la complexité des terminaux traditionnels.",
+                "ca-li-1": "Paiement rapide et simplifié",
+                "ca-li-2": "Suivi centralisé des transactions",
+                "ca-li-3": "Solution légère et adaptable",
+                "ca-li-4": "Expérience mobile-first",
+                "ca-li-5": "Infrastructure moderne et évolutive",
+                "ca-cta": "Découvrir la solution Canada",
+                "about-title": "Construire une infrastructure utile",
+                "about-p1": "KolibaPay Inc. est une entreprise fintech canadienne incorporée au fédéral et enregistrée en Ontario et au Québec.",
+                "about-p2": "Notre mission est de développer des solutions de paiement accessibles, modernes et adaptées aux réalités locales afin de contribuer à l'évolution des écosystèmes numériques et commerciaux.",
+                "about-p3": "Basée entre le Canada et l'Afrique de l'Ouest, KolibaPay développe une approche centrée sur la simplicité, l'adoption terrain et l'adaptabilité des infrastructures de paiement.",
+                "footer-tagline2": "Infrastructure de paiement & solutions SoftPOS adaptées aux marchés modernes.",
+                "cta-title": "Prêt à moderniser vos paiements ?",
+                "cta-desc": "Rejoignez les marchands qui font déjà confiance à KolibaPay pour leur croissance.",
+                "cta-btn": "Démarrer maintenant",
+                "footer-tagline": "Bâtir une infrastructure simple, fiable et adaptée aux réalités locales.",
+                "footer-nav-title": "Navigation",
+                "footer-contact-title": "Contact",
+                "footer-rights": "Tous droits réservés.",
+                "footer-privacy": "Politique de confidentialité",
+                "footer-legal-fed": "Société fédérale canadienne",
+                "footer-legal-on": "Ontario N° d'entreprise : 1001582002",
+                "footer-legal-qc": "Québec — Solutions Boréales · N.E.Q. : 1182124785",
+                "form-title": "Nous contacter",
+                "form-subtitle": "Une question ? Écrivez-nous, nous répondons sous 24h.",
+                "form-success": "Message envoyé avec succès ! Nous vous répondrons sous 24h.",
+                "form-error": "Une erreur s'est produite. Veuillez réessayer ou écrire à oumar@kolibapay.com",
+                "form-label-name": "Nom complet",
+                "form-label-email": "Adresse email",
+                "form-label-subject": "Sujet",
+                "form-label-msg": "Message",
+                "form-ph-name": "Votre nom",
+                "form-ph-email": "vous@exemple.com",
+                "form-ph-msg": "Votre message...",
+                "form-opt-general": "Question générale",
+                "form-opt-africa": "Phase pilote Guinée",
+                "form-opt-canada": "Solution Canada",
+                "form-opt-partner": "Partenariat",
+                "form-btn-send": "Envoyer le message"
+            },
+            en: {
+                "site-title": "KolibaPay | Simple Payments. Everywhere.",
+                "meta-desc": "KolibaPay - Simple payment solutions for merchants in Africa and freelancers in Canada.",
+                "nav-how": "How it works",
+                "nav-africa": "Africa",
+                "nav-canada": "Canada",
+                "nav-about": "About",
+                "nav-contact": "Contact",
+                "badge-pilot": "Pilot phase — Guinea & Canada",
+                "hero-h1": "Modern payment infrastructure.",
+                "hero-h2": "Adapted to local realities.",
+                "hero-h3": "Built to scale globally.",
+                "hero-desc": "KolibaPay develops payment solutions and SoftPOS designed for merchants, freelancers and modern digital ecosystems, with an approach suited to both emerging markets and advanced digital economies.",
+                "hero-btn-ca": "Discover our solutions",
+                "hero-btn-af": "Join the Guinea pilot",
+                "how-title": "Why KolibaPay?",
+                "how-desc": "KolibaPay combines payment infrastructure, SoftPOS approach and field-adapted technologies to facilitate the adoption of digital payments across different markets.",
+                "feat-1-title": "Interoperability",
+                "feat-1-desc": "Designed to connect different payment methods and simplify everyday transactions.",
+                "feat-2-title": "Adaptability",
+                "feat-2-desc": "An infrastructure capable of evolving between emerging markets and global digital environments.",
+                "feat-3-title": "Resilience",
+                "feat-3-desc": "Built to operate in variable connectivity environments.",
+                "feat-4-title": "Simplicity",
+                "feat-4-desc": "An optimized user experience for merchants, freelancers and SMEs.",
+                "af-title": "Digital inclusion in Africa",
+                "af-desc": "A payment infrastructure designed for African merchants operating in environments where connectivity, interoperability and ease of use are essential.",
+                "af-li-1": "Mobile Money, NFC & digital payments",
+                "af-li-2": "Resilient offline mode",
+                "af-li-3": "Field-optimized Android interface",
+                "af-li-4": "Infrastructure built for merchant adoption",
+                "af-li-5": "Simplified experience for merchants and customers",
+                "af-cta": "Join the pilot",
+                "ca-title": "Lightweight SoftPOS for freelancers & SMEs",
+                "ca-desc": "A flexible payment solution designed for consultants, self-employed workers and small businesses looking to accept payments without the complexity of traditional terminals.",
+                "ca-li-1": "Fast and simplified payments",
+                "ca-li-2": "Centralized transaction tracking",
+                "ca-li-3": "Lightweight and adaptable solution",
+                "ca-li-4": "Mobile-first experience",
+                "ca-li-5": "Modern and scalable infrastructure",
+                "ca-cta": "Discover the Canada solution",
+                "about-title": "Building useful infrastructure",
+                "about-p1": "KolibaPay Inc. is a Canadian fintech company incorporated at the federal level and registered in Ontario and Quebec.",
+                "about-p2": "Our mission is to develop accessible, modern payment solutions adapted to local realities in order to contribute to the evolution of digital and commercial ecosystems.",
+                "about-p3": "Based between Canada and West Africa, KolibaPay develops an approach centered on simplicity, field adoption and the adaptability of payment infrastructures.",
+                "footer-tagline2": "Payment infrastructure & SoftPOS solutions adapted to modern markets.",
+                "cta-title": "Ready to modernize your payments?",
+                "cta-desc": "Join the merchants who already trust KolibaPay for their growth.",
+                "cta-btn": "Get started now",
+                "footer-tagline": "Building simple, reliable infrastructure adapted to local realities.",
+                "footer-nav-title": "Navigation",
+                "footer-contact-title": "Contact",
+                "footer-rights": "All rights reserved.",
+                "footer-privacy": "Privacy Policy",
+                "footer-legal-fed": "Canadian federal corporation",
+                "footer-legal-on": "Ontario Business No.: 1001582002",
+                "footer-legal-qc": "Quebec — Solutions Boréales · N.E.Q.: 1182124785",
+                "form-title": "Contact us",
+                "form-subtitle": "A question? Write to us, we reply within 24h.",
+                "form-success": "Message sent successfully! We will get back to you within 24h.",
+                "form-error": "An error occurred. Please try again or write to oumar@kolibapay.com",
+                "form-label-name": "Full name",
+                "form-label-email": "Email address",
+                "form-label-subject": "Subject",
+                "form-label-msg": "Message",
+                "form-ph-name": "Your name",
+                "form-ph-email": "you@example.com",
+                "form-ph-msg": "Your message...",
+                "form-opt-general": "General question",
+                "form-opt-africa": "Guinea pilot phase",
+                "form-opt-canada": "Canada solution",
+                "form-opt-partner": "Partnership",
+                "form-btn-send": "Send message"
+            }
+        };
+
+        // ---- Fonction de changement de langue ----
+        function updateLanguage(lang) {
+            localStorage.setItem('koliba_lang', lang);
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+            });
+
+            // Placeholders traduits
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (i18n[lang][key] !== undefined) el.placeholder = i18n[lang][key];
+            });
+
+            // Options du select
+            document.querySelectorAll('select[name="subject_choice"] option[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang][key] !== undefined) {
+                    el.textContent = i18n[lang][key];
+                    el.value = i18n[lang][key];
+                }
+            });
+
+            // Titre et méta
+            document.getElementById('site-title').textContent = i18n[lang]['site-title'];
+            document.getElementById('meta-desc').setAttribute('content', i18n[lang]['meta-desc']);
+
+            // Boutons langue — desktop
+            const fr = document.getElementById('lang-fr');
+            const en = document.getElementById('lang-en');
+            if (fr && en) {
+                fr.className = `px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'fr' ? 'lang-active' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
+                en.className = `px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'lang-active' : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'}`;
+            }
+            // Boutons langue — mobile
+            const frm = document.getElementById('lang-fr-m');
+            const enm = document.getElementById('lang-en-m');
+            if (frm && enm) {
+                frm.className = `px-4 py-1.5 rounded-full text-sm font-bold transition-all ${lang === 'fr' ? 'lang-active' : 'text-slate-500'}`;
+                enm.className = `px-4 py-1.5 rounded-full text-sm font-bold transition-all ${lang === 'en' ? 'lang-active' : 'text-slate-500'}`;
+            }
+        }
+
+        // ---- Menu mobile ----
+        const overlay = document.getElementById('mobile-overlay');
+        const drawer  = document.getElementById('mobile-drawer');
+
+        function openMenu() {
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                overlay.classList.remove('opacity-0');
+                drawer.classList.remove('translate-x-full');
+            });
+        }
+        function closeMenu() {
+            overlay.classList.add('opacity-0');
+            drawer.classList.add('translate-x-full');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+        }
+
+        document.getElementById('menu-open').addEventListener('click', openMenu);
+        document.getElementById('menu-close').addEventListener('click', closeMenu);
+        overlay.addEventListener('click', e => { if (e.target === overlay) closeMenu(); });
+        document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+        // ---- Mode sombre ----
+        function toggleDark() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('koliba_theme', isDark ? 'dark' : 'light');
+        }
+        document.getElementById('dark-toggle').addEventListener('click', toggleDark);
+        document.getElementById('dark-toggle-m').addEventListener('click', toggleDark);
+
+        // ---- Soumission formulaire via Web3Forms ----
+        const contactForm = document.getElementById('contact-form');
+        const formBtn     = document.getElementById('form-btn');
+        const formSuccess = document.getElementById('form-success');
+        const formError   = document.getElementById('form-error');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            formBtn.disabled = true;
+            formBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            const lang = localStorage.getItem('koliba_lang') || 'fr';
+            const fd   = new FormData(contactForm);
+
+            try {
+                const res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name:    fd.get('name'),
+                        email:   fd.get('email'),
+                        subject: fd.get('subject_choice'),
+                        message: fd.get('message'),
+                    }),
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    formSuccess.classList.remove('hidden');
+                    formError.classList.add('hidden');
+                    contactForm.reset();
+                } else {
+                    throw new Error('Échec envoi');
+                }
+            } catch {
+                formError.classList.remove('hidden');
+                formSuccess.classList.add('hidden');
+            } finally {
+                formBtn.disabled = false;
+                formBtn.innerHTML = `<span data-i18n="form-btn-send">${i18n[lang]['form-btn-send']}</span> <i class="fas fa-paper-plane text-xs"></i>`;
+            }
+        });
+
+        // ---- Initialisation ----
+        const savedLang = localStorage.getItem('koliba_lang') || 'fr';
+        updateLanguage(savedLang);
+    </script>
+</body>
+</html>

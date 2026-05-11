@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Politique de confidentialité KolibaPay — conforme PIPEDA, Loi 25 (Québec) et LPRPSP (Ontario).">
+    <title>Politique de confidentialité | KolibaPay</title>
+
+    <script>
+        (function() {
+            const t = localStorage.getItem('koliba_theme');
+            if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        .gradient-brand { background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%); }
+        .lang-active { background-color: #f6ad55; color: #1a202c; }
+        .prose h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; color: inherit; }
+        .prose h3 { font-size: 1rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.5rem; color: inherit; }
+        .prose p  { margin-bottom: 0.75rem; line-height: 1.75; }
+        .prose ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+        .prose ul li { margin-bottom: 0.25rem; line-height: 1.75; }
+        .prose a  { color: #f6ad55; text-decoration: underline; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans">
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="w-9 h-9 bg-slate-900 dark:bg-yellow-400 rounded-lg flex items-center justify-center text-white dark:text-slate-900 font-black text-lg">K</div>
+                <span class="text-xl font-black tracking-tight">KolibaPay</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <div class="flex bg-slate-100 dark:bg-slate-800 rounded-full p-1">
+                    <button onclick="setLang('fr')" id="lang-fr" class="px-3 py-1 rounded-full text-xs font-bold transition-all">FR</button>
+                    <button onclick="setLang('en')" id="lang-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+                </div>
+                <button id="dark-toggle" aria-label="Thème"
+                    class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <a href="index.html" class="hidden sm:inline-block text-sm font-bold text-slate-500 hover:text-orange-500 transition-colors">
+                    ← <span data-i18n="back">Retour au site</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== EN-TÊTE ===================== -->
+    <header class="gradient-brand text-white py-16 px-6 text-center">
+        <div class="max-w-3xl mx-auto">
+            <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-5">
+                <i class="fas fa-shield-alt text-yellow-400"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-black mb-3" data-i18n="page-title">Politique de confidentialité</h1>
+            <p class="text-slate-300 text-sm" data-i18n="last-updated">Dernière mise à jour : 10 mai 2026</p>
+            <p class="text-slate-400 text-xs mt-2" data-i18n="laws-badge">Conforme à la LPRPDE · Loi 25 (Québec) · LPRPSP (Ontario)</p>
+        </div>
+    </header>
+
+    <!-- ===================== CONTENU ===================== -->
+    <main class="max-w-3xl mx-auto px-6 py-16 text-slate-700 dark:text-slate-300">
+
+        <!-- Bannière résumé -->
+        <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-700 rounded-2xl p-6 mb-12 text-sm">
+            <p class="font-bold text-slate-800 dark:text-white mb-2" data-i18n="summary-title">En résumé</p>
+            <p data-i18n="summary-text">KolibaPay collecte uniquement les informations que vous nous fournissez volontairement (via le formulaire de contact). Nous ne vendons jamais vos données. Vous pouvez demander l'accès, la correction ou la suppression de vos informations à tout moment.</p>
+        </div>
+
+        <div class="prose text-sm">
+
+            <!-- 1 -->
+            <h2 data-i18n="s1-title">1. Qui sommes-nous</h2>
+            <p data-i18n="s1-p1">KolibaPay est une entreprise de technologie financière offrant des solutions de paiement pour les marchands en Afrique et les travailleurs autonomes au Canada.</p>
+
+            <!-- Identité légale -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-5 my-4 text-xs space-y-2 border border-slate-200 dark:border-slate-700">
+                <div class="flex flex-wrap gap-x-6 gap-y-2">
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider block mb-0.5" data-i18n="s1-leg-name-lbl">Dénomination sociale</span>
+                        <span class="font-bold" data-i18n="s1-leg-name">KolibaPay Inc.</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider block mb-0.5" data-i18n="s1-leg-jur-lbl">Juridiction</span>
+                        <span class="font-bold" data-i18n="s1-leg-jur">Fédérale — Canada</span>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-x-6 gap-y-2 pt-2 border-t border-slate-200 dark:border-slate-700">
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider block mb-0.5" data-i18n="s1-leg-on-lbl">Ontario — N° d'entreprise</span>
+                        <span class="font-bold font-mono">1001582002</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 uppercase tracking-wider block mb-0.5" data-i18n="s1-leg-qc-lbl">Québec — Solutions Boréales · N.E.Q.</span>
+                        <span class="font-bold font-mono">1182124785</span>
+                    </div>
+                </div>
+            </div>
+
+            <p><strong data-i18n="s1-officer">Responsable de la protection des renseignements personnels :</strong><br>
+            Oumar Diallo<br>
+            <a href="mailto:oumar@kolibapay.com">oumar@kolibapay.com</a>
+            </p>
+
+            <!-- 2 -->
+            <h2 data-i18n="s2-title">2. Données collectées</h2>
+            <p data-i18n="s2-p1">Nous collectons uniquement les données que vous nous fournissez directement :</p>
+            <ul>
+                <li data-i18n="s2-li1"><strong>Formulaire de contact :</strong> nom, adresse courriel, sujet et contenu du message.</li>
+                <li data-i18n="s2-li2"><strong>Préférences de navigation :</strong> langue choisie (FR/EN) et thème visuel (clair/sombre), stockés uniquement dans votre navigateur via <em>localStorage</em>. Ces données ne quittent jamais votre appareil.</li>
+            </ul>
+            <p data-i18n="s2-p2">Nous ne collectons pas de données de navigation, ne déposons pas de cookies de suivi, et n'utilisons pas de technologies de profilage publicitaire.</p>
+
+            <!-- 3 -->
+            <h2 data-i18n="s3-title">3. Finalités du traitement</h2>
+            <p data-i18n="s3-p1">Vos données sont utilisées exclusivement pour :</p>
+            <ul>
+                <li data-i18n="s3-li1">Répondre à vos demandes envoyées via le formulaire de contact.</li>
+                <li data-i18n="s3-li2">Assurer le bon fonctionnement du site (préférences locales).</li>
+            </ul>
+            <p data-i18n="s3-p2">Nous n'utilisons pas vos données à des fins de marketing sans votre consentement explicite.</p>
+
+            <!-- 4 -->
+            <h2 data-i18n="s4-title">4. Base légale du traitement</h2>
+            <p data-i18n="s4-p1">Conformément à la <strong>Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE)</strong> et à la <strong>Loi 25 du Québec</strong>, le traitement de vos données repose sur :</p>
+            <ul>
+                <li data-i18n="s4-li1"><strong>Votre consentement :</strong> en soumettant le formulaire de contact, vous consentez à ce que nous traitions vos informations pour vous répondre.</li>
+                <li data-i18n="s4-li2"><strong>Intérêt légitime :</strong> assurer le fonctionnement et la sécurité du site.</li>
+            </ul>
+
+            <!-- 5 -->
+            <h2 data-i18n="s5-title">5. Conservation des données</h2>
+            <p data-i18n="s5-p1">Les messages reçus via le formulaire de contact sont conservés <strong>12 mois</strong> à compter de la dernière interaction, puis supprimés. Aucune donnée personnelle n'est stockée au-delà de cette période sans votre consentement.</p>
+
+            <!-- 6 -->
+            <h2 data-i18n="s6-title">6. Partage avec des tiers</h2>
+            <p data-i18n="s6-p1">Nous faisons appel aux services tiers suivants :</p>
+            <ul>
+                <li data-i18n="s6-li1"><strong>Web3Forms (web3forms.com) :</strong> service d'acheminement des messages du formulaire de contact vers notre adresse courriel. Vos données transitent par leurs serveurs conformément à leur politique de confidentialité.</li>
+                <li data-i18n="s6-li2"><strong>Cloudflare (cloudflare.com) :</strong> hébergement du site et protection CDN. Cloudflare peut traiter certaines métadonnées de connexion (adresse IP, horodatage) pour des raisons de sécurité.</li>
+                <li data-i18n="s6-li3"><strong>Google Fonts :</strong> chargement de la police Inter. Votre adresse IP est transmise aux serveurs Google lors du chargement de la police.</li>
+            </ul>
+            <p data-i18n="s6-p2">Nous ne vendons, ne louons et ne partageons jamais vos données personnelles à des fins commerciales.</p>
+
+            <!-- 7 -->
+            <h2 data-i18n="s7-title">7. Vos droits</h2>
+            <p data-i18n="s7-p1">Conformément à la LPRPDE, à la Loi 25 (Québec) et à la LPRPSP (Ontario), vous disposez des droits suivants :</p>
+            <ul>
+                <li data-i18n="s7-li1"><strong>Droit d'accès :</strong> obtenir une copie des renseignements personnels que nous détenons sur vous.</li>
+                <li data-i18n="s7-li2"><strong>Droit de rectification :</strong> faire corriger des informations inexactes ou incomplètes.</li>
+                <li data-i18n="s7-li3"><strong>Droit à l'effacement :</strong> demander la suppression de vos données personnelles.</li>
+                <li data-i18n="s7-li4"><strong>Droit à la portabilité :</strong> recevoir vos données dans un format structuré et lisible (Loi 25, art. 27).</li>
+                <li data-i18n="s7-li5"><strong>Droit de retrait du consentement :</strong> retirer votre consentement à tout moment, sans conséquence rétroactive.</li>
+            </ul>
+            <p data-i18n="s7-p2">Pour exercer ces droits, contactez-nous à : <a href="mailto:oumar@kolibapay.com">oumar@kolibapay.com</a>. Nous répondons dans un délai de <strong>30 jours</strong>.</p>
+
+            <!-- 8 -->
+            <h2 data-i18n="s8-title">8. Sécurité</h2>
+            <p data-i18n="s8-p1">Nous appliquons des mesures techniques et organisationnelles appropriées pour protéger vos données : chiffrement HTTPS, accès restreint aux données, et utilisation de services conformes aux standards de sécurité de l'industrie.</p>
+            <p data-i18n="s8-p2">En cas d'incident de confidentialité susceptible de causer un préjudice sérieux, nous vous en informerons dans les délais prévus par la loi et le notifierons à la Commission d'accès à l'information du Québec (CAI) ou au Commissariat à la protection de la vie privée du Canada (CPVP), selon le cas.</p>
+
+            <!-- 9 -->
+            <h2 data-i18n="s9-title">9. Mineurs</h2>
+            <p data-i18n="s9-p1">Notre site ne s'adresse pas aux personnes de moins de 14 ans. Nous ne collectons pas sciemment des données personnelles concernant des mineurs.</p>
+
+            <!-- 10 -->
+            <h2 data-i18n="s10-title">10. Modifications de la politique</h2>
+            <p data-i18n="s10-p1">Nous nous réservons le droit de modifier cette politique à tout moment. La date de « Dernière mise à jour » en haut de page sera actualisée. En cas de modification substantielle, nous vous en informerons via une bannière sur le site.</p>
+
+            <!-- 11 -->
+            <h2 data-i18n="s11-title">11. Plaintes et recours</h2>
+            <p data-i18n="s11-p1">Si vous estimez que vos droits n'ont pas été respectés, vous pouvez déposer une plainte auprès des autorités compétentes :</p>
+            <ul>
+                <li data-i18n="s11-li1"><strong>Québec :</strong> Commission d'accès à l'information (CAI) — <a href="https://www.cai.gouv.qc.ca" target="_blank" rel="noopener">cai.gouv.qc.ca</a></li>
+                <li data-i18n="s11-li2"><strong>Canada (fédéral) :</strong> Commissariat à la protection de la vie privée — <a href="https://www.priv.gc.ca" target="_blank" rel="noopener">priv.gc.ca</a></li>
+                <li data-i18n="s11-li3"><strong>Ontario :</strong> Commissaire à l'information et à la protection de la vie privée — <a href="https://www.ipc.on.ca" target="_blank" rel="noopener">ipc.on.ca</a></li>
+            </ul>
+
+        </div>
+
+        <!-- Bouton retour -->
+        <div class="mt-16 text-center">
+            <a href="index.html"
+                class="inline-flex items-center gap-2 bg-slate-900 dark:bg-yellow-400 dark:text-slate-900 text-white px-8 py-3 rounded-full font-bold text-sm hover:opacity-90 transition">
+                <i class="fas fa-arrow-left text-xs"></i>
+                <span data-i18n="back-btn">Retour au site</span>
+            </a>
+        </div>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-slate-950 text-slate-500 py-8 px-6 border-t border-slate-800 text-center text-xs">
+        &copy; 2026 KolibaPay. <span data-i18n="footer-rights">Tous droits réservés.</span>
+        &nbsp;·&nbsp;
+        <a href="privacy.html" class="hover:text-yellow-400 transition-colors" data-i18n="footer-privacy">Politique de confidentialité</a>
+    </footer>
+
+    <!-- ===================== SCRIPT ===================== -->
+    <script>
+        const t = {
+            fr: {
+                "back": "Retour au site",
+                "page-title": "Politique de confidentialité",
+                "last-updated": "Dernière mise à jour : 10 mai 2026",
+                "laws-badge": "Conforme à la LPRPDE · Loi 25 (Québec) · LPRPSP (Ontario)",
+                "summary-title": "En résumé",
+                "summary-text": "KolibaPay collecte uniquement les informations que vous nous fournissez volontairement (via le formulaire de contact). Nous ne vendons jamais vos données. Vous pouvez demander l'accès, la correction ou la suppression de vos informations à tout moment.",
+                "s1-title": "1. Qui sommes-nous",
+                "s1-p1": "KolibaPay est une entreprise de technologie financière offrant des solutions de paiement pour les marchands en Afrique et les travailleurs autonomes au Canada.",
+                "s1-leg-name-lbl": "Dénomination sociale",
+                "s1-leg-name": "KolibaPay Inc.",
+                "s1-leg-jur-lbl": "Juridiction",
+                "s1-leg-jur": "Fédérale — Canada",
+                "s1-leg-on-lbl": "Ontario — N° d'entreprise",
+                "s1-leg-qc-lbl": "Québec — Solutions Boréales · N.E.Q.",
+                "s1-officer": "Responsable de la protection des renseignements personnels :",
+                "s2-title": "2. Données collectées",
+                "s2-p1": "Nous collectons uniquement les données que vous nous fournissez directement :",
+                "s2-li1": "Formulaire de contact : nom, adresse courriel, sujet et contenu du message.",
+                "s2-li2": "Préférences de navigation : langue choisie (FR/EN) et thème visuel (clair/sombre), stockés uniquement dans votre navigateur via localStorage. Ces données ne quittent jamais votre appareil.",
+                "s2-p2": "Nous ne collectons pas de données de navigation, ne déposons pas de cookies de suivi, et n'utilisons pas de technologies de profilage publicitaire.",
+                "s3-title": "3. Finalités du traitement",
+                "s3-p1": "Vos données sont utilisées exclusivement pour :",
+                "s3-li1": "Répondre à vos demandes envoyées via le formulaire de contact.",
+                "s3-li2": "Assurer le bon fonctionnement du site (préférences locales).",
+                "s3-p2": "Nous n'utilisons pas vos données à des fins de marketing sans votre consentement explicite.",
+                "s4-title": "4. Base légale du traitement",
+                "s4-p1": "Conformément à la Loi sur la protection des renseignements personnels et les documents électroniques (LPRPDE) et à la Loi 25 du Québec, le traitement de vos données repose sur :",
+                "s4-li1": "Votre consentement : en soumettant le formulaire de contact, vous consentez à ce que nous traitions vos informations pour vous répondre.",
+                "s4-li2": "Intérêt légitime : assurer le fonctionnement et la sécurité du site.",
+                "s5-title": "5. Conservation des données",
+                "s5-p1": "Les messages reçus via le formulaire de contact sont conservés 12 mois à compter de la dernière interaction, puis supprimés.",
+                "s6-title": "6. Partage avec des tiers",
+                "s6-p1": "Nous faisons appel aux services tiers suivants :",
+                "s6-li1": "Web3Forms : service d'acheminement des messages du formulaire vers notre adresse courriel.",
+                "s6-li2": "Cloudflare : hébergement du site et protection CDN.",
+                "s6-li3": "Google Fonts : chargement de la police Inter.",
+                "s6-p2": "Nous ne vendons, ne louons et ne partageons jamais vos données personnelles à des fins commerciales.",
+                "s7-title": "7. Vos droits",
+                "s7-p1": "Conformément à la LPRPDE, à la Loi 25 (Québec) et à la LPRPSP (Ontario), vous disposez des droits suivants :",
+                "s7-li1": "Droit d'accès : obtenir une copie des renseignements personnels que nous détenons sur vous.",
+                "s7-li2": "Droit de rectification : faire corriger des informations inexactes ou incomplètes.",
+                "s7-li3": "Droit à l'effacement : demander la suppression de vos données personnelles.",
+                "s7-li4": "Droit à la portabilité : recevoir vos données dans un format structuré et lisible (Loi 25, art. 27).",
+                "s7-li5": "Droit de retrait du consentement : retirer votre consentement à tout moment, sans conséquence rétroactive.",
+                "s7-p2": "Pour exercer ces droits, contactez-nous à : oumar@kolibapay.com. Nous répondons dans un délai de 30 jours.",
+                "s8-title": "8. Sécurité",
+                "s8-p1": "Nous appliquons des mesures techniques et organisationnelles appropriées pour protéger vos données : chiffrement HTTPS, accès restreint aux données, et utilisation de services conformes aux standards de sécurité de l'industrie.",
+                "s8-p2": "En cas d'incident de confidentialité susceptible de causer un préjudice sérieux, nous vous en informerons dans les délais prévus par la loi.",
+                "s9-title": "9. Mineurs",
+                "s9-p1": "Notre site ne s'adresse pas aux personnes de moins de 14 ans. Nous ne collectons pas sciemment des données personnelles concernant des mineurs.",
+                "s10-title": "10. Modifications de la politique",
+                "s10-p1": "Nous nous réservons le droit de modifier cette politique à tout moment. La date de « Dernière mise à jour » en haut de page sera actualisée.",
+                "s11-title": "11. Plaintes et recours",
+                "s11-p1": "Si vous estimez que vos droits n'ont pas été respectés, vous pouvez déposer une plainte auprès des autorités compétentes :",
+                "s11-li1": "Québec : Commission d'accès à l'information (CAI) — cai.gouv.qc.ca",
+                "s11-li2": "Canada (fédéral) : Commissariat à la protection de la vie privée — priv.gc.ca",
+                "s11-li3": "Ontario : Commissaire à l'information et à la protection de la vie privée — ipc.on.ca",
+                "back-btn": "Retour au site",
+                "footer-rights": "Tous droits réservés.",
+                "footer-privacy": "Politique de confidentialité"
+            },
+            en: {
+                "back": "Back to site",
+                "page-title": "Privacy Policy",
+                "last-updated": "Last updated: May 10, 2026",
+                "laws-badge": "Compliant with PIPEDA · Law 25 (Quebec) · FIPPA (Ontario)",
+                "summary-title": "In summary",
+                "summary-text": "KolibaPay only collects information you voluntarily provide (via the contact form). We never sell your data. You can request access, correction, or deletion of your information at any time.",
+                "s1-title": "1. Who we are",
+                "s1-p1": "KolibaPay is a financial technology company offering payment solutions for merchants in Africa and freelancers in Canada.",
+                "s1-leg-name-lbl": "Legal name",
+                "s1-leg-name": "KolibaPay Inc.",
+                "s1-leg-jur-lbl": "Jurisdiction",
+                "s1-leg-jur": "Federal — Canada",
+                "s1-leg-on-lbl": "Ontario — Business No.",
+                "s1-leg-qc-lbl": "Quebec — Solutions Boréales · N.E.Q.",
+                "s1-officer": "Privacy Officer:",
+                "s2-title": "2. Data collected",
+                "s2-p1": "We only collect data you provide directly to us:",
+                "s2-li1": "Contact form: name, email address, subject and message content.",
+                "s2-li2": "Browsing preferences: chosen language (FR/EN) and visual theme (light/dark), stored only in your browser via localStorage. This data never leaves your device.",
+                "s2-p2": "We do not collect browsing data, do not place tracking cookies, and do not use advertising profiling technologies.",
+                "s3-title": "3. Purposes of processing",
+                "s3-p1": "Your data is used exclusively to:",
+                "s3-li1": "Respond to your requests submitted via the contact form.",
+                "s3-li2": "Ensure the proper functioning of the site (local preferences).",
+                "s3-p2": "We do not use your data for marketing purposes without your explicit consent.",
+                "s4-title": "4. Legal basis for processing",
+                "s4-p1": "In accordance with the Personal Information Protection and Electronic Documents Act (PIPEDA) and Quebec Law 25, the processing of your data is based on:",
+                "s4-li1": "Your consent: by submitting the contact form, you consent to us processing your information to respond to you.",
+                "s4-li2": "Legitimate interest: ensuring the operation and security of the site.",
+                "s5-title": "5. Data retention",
+                "s5-p1": "Messages received via the contact form are kept for 12 months from the last interaction, then deleted.",
+                "s6-title": "6. Third-party sharing",
+                "s6-p1": "We use the following third-party services:",
+                "s6-li1": "Web3Forms: message routing service from the contact form to our email address.",
+                "s6-li2": "Cloudflare: site hosting and CDN protection.",
+                "s6-li3": "Google Fonts: loading the Inter font.",
+                "s6-p2": "We never sell, rent, or share your personal data for commercial purposes.",
+                "s7-title": "7. Your rights",
+                "s7-p1": "In accordance with PIPEDA, Quebec Law 25, and Ontario FIPPA, you have the following rights:",
+                "s7-li1": "Right of access: obtain a copy of the personal information we hold about you.",
+                "s7-li2": "Right of rectification: have inaccurate or incomplete information corrected.",
+                "s7-li3": "Right to erasure: request the deletion of your personal data.",
+                "s7-li4": "Right to portability: receive your data in a structured, readable format (Law 25, art. 27).",
+                "s7-li5": "Right to withdraw consent: withdraw your consent at any time, without retroactive consequence.",
+                "s7-p2": "To exercise these rights, contact us at: oumar@kolibapay.com. We respond within 30 days.",
+                "s8-title": "8. Security",
+                "s8-p1": "We apply appropriate technical and organizational measures to protect your data: HTTPS encryption, restricted data access, and use of services compliant with industry security standards.",
+                "s8-p2": "In the event of a privacy incident likely to cause serious harm, we will notify you within the timeframes required by law.",
+                "s9-title": "9. Minors",
+                "s9-p1": "Our site is not intended for persons under 14 years of age. We do not knowingly collect personal data about minors.",
+                "s10-title": "10. Policy changes",
+                "s10-p1": "We reserve the right to modify this policy at any time. The 'Last updated' date at the top of the page will be updated accordingly.",
+                "s11-title": "11. Complaints and recourse",
+                "s11-p1": "If you believe your rights have not been respected, you may file a complaint with the relevant authorities:",
+                "s11-li1": "Quebec: Commission d'accès à l'information (CAI) — cai.gouv.qc.ca",
+                "s11-li2": "Canada (federal): Office of the Privacy Commissioner — priv.gc.ca",
+                "s11-li3": "Ontario: Information and Privacy Commissioner — ipc.on.ca",
+                "back-btn": "Back to site",
+                "footer-rights": "All rights reserved.",
+                "footer-privacy": "Privacy Policy"
+            }
+        };
+
+        function setLang(lang) {
+            localStorage.setItem('koliba_lang', lang);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[lang][key]) el.textContent = t[lang][key];
+            });
+            document.getElementById('lang-fr').className = `px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'fr' ? 'lang-active' : 'text-slate-500'}`;
+            document.getElementById('lang-en').className = `px-3 py-1 rounded-full text-xs font-bold transition-all ${lang === 'en' ? 'lang-active' : 'text-slate-500'}`;
+        }
+
+        document.getElementById('dark-toggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            localStorage.setItem('koliba_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        const savedLang = localStorage.getItem('koliba_lang') || 'fr';
+        setLang(savedLang);
+    </script>
+</body>
+</html>
