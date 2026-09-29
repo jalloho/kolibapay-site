@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" id="meta-desc" content="VokoPay – Business OS développé par KolibaPay Inc. Transformez les conversations d’affaires en flux de travail structurés.">
+    <link rel="canonical" href="https://kolibapay.com/vokopay.html">
+    <title id="site-title">VokoPay – Business OS | KolibaPay Inc.</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph -->
+    <meta property="og:title" id="og-title" content="VokoPay – Business OS | KolibaPay Inc.">
+    <meta property="og:description" id="og-desc" content="VokoPay – Business OS développé par KolibaPay Inc. Transformez les conversations d’affaires en flux de travail structurés.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kolibapay.com/vokopay.html">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="tw-title" content="VokoPay – Business OS | KolibaPay Inc.">
+    <meta name="twitter:description" id="tw-desc" content="VokoPay – Business OS développé par KolibaPay Inc. Transformez les conversations d’affaires en flux de travail structurés.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        koliba: { orange: '#f6ad55', dark: '#1a202c' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        .gradient-brand { background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%); }
+        .dark .gradient-brand { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .lang-active { background-color: #f6ad55; color: #1a202c; }
+        #mobile-overlay { transition: opacity 0.25s ease; }
+        #mobile-drawer { transition: transform 0.3s ease; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.12); }
+        .dark .card-hover:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="https://kolibapay.com/" class="flex items-center gap-2">
+                <div class="w-9 h-9 bg-slate-900 dark:bg-koliba-orange rounded-lg flex items-center justify-center text-white dark:text-slate-900 font-black text-lg">K</div>
+                <span class="text-xl font-black tracking-tight">KolibaPay</span>
+            </a>
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8 font-semibold text-sm">
+
+
+
+                <a href="vokopay.html" class="hover:text-orange-500 transition-colors">VokoPay</a>
+
+            </div>
+            <!-- Desktop Controls -->
+            <div class="hidden md:flex items-center gap-3">
+                <!-- Language switcher -->
+                <div class="flex bg-slate-100 dark:bg-slate-800 rounded-full p-1">
+                    <button onclick="updateLanguage('fr')" id="lang-fr" class="px-3 py-1 rounded-full text-xs font-bold transition-all">FR</button>
+                    <button onclick="updateLanguage('en')" id="lang-en" class="px-3 py-1 rounded-full text-xs font-bold transition-all">EN</button>
+                </div>
+                <!-- Dark mode -->
+                <button id="dark-toggle" aria-label="Basculer le thème"
+                    class="w-9 h-9 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 hover:scale-110 transition">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                <!-- CTA -->
+                <a href="mailto:oumar@kolibapay.com" data-i18n="nav-contact"
+                    class="bg-slate-900 dark:bg-koliba-orange dark:text-slate-900 text-white px-5 py-2 rounded-lg text-sm font-bold hover:opacity-90 transition">
+                    Contact
+                </a>
+            </div>        </div>
+    </nav>
+
+    <div class="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-3 flex gap-6 text-sm font-semibold">
+        <a href="https://kolibapay.com/" class="hover:text-orange-500 transition-colors">KolibaPay</a>
+        <a href="https://vokopay.app/" class="hover:text-orange-500 transition-colors">VokoPay</a>
+        <a href="mailto:oumar@kolibapay.com" class="hover:text-orange-500 transition-colors">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="gradient-brand text-white">
+        <div class="max-w-5xl mx-auto px-6 py-28 text-center">
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-[1.12]">
+                <span class="text-koliba-orange">VokoPay – Business OS</span>
+            </h1>
+            <p class="text-base md:text-lg text-slate-300 max-w-3xl mx-auto mb-10 leading-relaxed">
+                VokoPay, publié par KolibaPay Inc., transforme les conversations commerciales en flux de travail structurés
+                englobant gestion client, devis, approbation / signature, facturation et paiement.
+            </p>
+            <a href="https://vokopay.app/" class="inline-block bg-koliba-orange text-white px-8 py-3 rounded-full font-bold hover:opacity-90 transition">Site officiel VokoPay</a>
+        </div>
+    </header>
+
+    <!-- Content Section -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "VokoPay",
+        "applicationCategory": "BusinessSoftware",
+        "operatingSystem": "All",
+        "url": "https://vokopay.app/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "KolibaPay Inc."
+        }
+      }
+    </script>
+
+    <section class="py-24 px-6 bg-white dark:bg-slate-900">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-black mb-4">À propos de VokoPay</h2>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">VokoPay est un Business OS en tant que service (SaaS) publié par KolibaPay Inc. Il aide les entreprises à transformer les conversations commerciales en flux de travail structurés, incluant la gestion de la relation client (CRM), la création de devis, les processus d’approbation / signature, la facturation et le paiement.</p>
+            <h3 class="text-2xl font-bold mb-4">Relation et Rôles</h3>
+            <ul class="list-disc list-inside mb-6 text-slate-700 dark:text-slate-200">
+                <li>KolibaPay Inc. : <strong>Infrastructure de paiement, SoftPOS, systèmes de paiement</strong></li>
+                <li>VokoPay : <strong>SaaS Business OS, gestion opérationnelle</strong></li>
+            </ul>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed">Cette distinction assure que KolibaPay reste concentré sur l’infrastructure de paiement, tandis que VokoPay offre des capacités d’opération et d’automatisation des processus.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-500 py-16 px-6">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-3 gap-12 mb-12">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-2 mb-4 text-white">
+                    <div class="w-8 h-8 bg-koliba-orange text-slate-900 rounded-lg flex items-center justify-center font-black">K</div>
+                    <span class="text-lg font-black">KolibaPay</span>
+                </div>
+                <p class="text-sm leading-relaxed">Construire une infrastructure simple, fiable et adaptée aux réalités locales.</p>
+            </div>
+            <!-- Nav -->
+            <div>
+                <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest">Navigation</h4>
+                <ul class="space-y-3 text-sm">
+
+
+
+                    <li><a href="vokopay.html" class="hover:text-orange-400 transition-colors">VokoPay</a></li>
+
+                </ul>
+            </div>
+            <!-- Contact -->
+            <div>
+                <h4 class="text-white font-bold mb-5 text-sm uppercase tracking-widest">Contact</h4>
+                <a href="mailto:oumar@kolibapay.com" class="text-sm hover:text-orange-400 transition-colors block mb-4">oumar@kolibapay.com</a>
+            </div>
+        </div>
+        <div class="border-t border-slate-800 pt-8 text-center text-xs space-y-2">
+            <p>&copy; 2026 KolibaPay Inc. · Tous droits réservés. · <a href="privacy.html" class="hover:text-orange-400 transition-colors">Politique de confidentialité</a></p>
+            <p class="text-slate-500 leading-relaxed">Infrastructure de paiement & solutions SoftPOS adaptées aux marchés modernes.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Language functionality similar to index.html (simplified)
+        function updateLanguage(lang) {}
+    </script>
+</body>
+</html>
